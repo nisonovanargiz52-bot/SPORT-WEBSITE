@@ -1,0 +1,149 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.register-page {
+  min-height: 100vh;
+  background: #070b18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.register-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(110px);
+  animation: glowMove 5s infinite alternate;
+}
+
+.glow-one {
+  background: #00eaff;
+  top: -100px;
+  left: -100px;
+}
+
+.glow-two {
+  background: #8a2cff;
+  bottom: -100px;
+  right: -100px;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+  background: rgba(16, 25, 48, 0.88);
+  border: 1px solid rgba(0, 234, 255, 0.4);
+  border-radius: 25px;
+  box-shadow: 0 0 35px rgba(0, 234, 255, 0.15);
+  position: relative;
+  z-index: 2;
+  animation: cardAppear 0.8s ease;
+}
+
+.sport-logo {
+  font-size: 45px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.register-small {
+  color: #00eaff;
+  text-align: center;
+  letter-spacing: 5px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.register-card h1 {
+  color: white;
+  text-align: center;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.register-desc {
+  color: #9baac5;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.register-card label {
+  display: block;
+  color: #00eaff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 17px 0 8px;
+}
+
+.register-card input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #263b5d;
+  border-radius: 10px;
+  outline: none;
+  background: #0b1428;
+  color: white;
+  transition: 0.3s;
+}
+
+.register-card input:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 15px #00eaff55;
+}
+
+.register-card button {
+  width: 100%;
+  margin-top: 28px;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #00c6ff, #7b2cff);
+  color: white;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.register-card button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #00eaff88;
+}
+
+.register-footer {
+  text-align: center;
+  color: #aab5ca;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+.register-footer a {
+  color: #00eaff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@keyframes glowMove {
+  from { transform: scale(1); }
+  to { transform: scale(1.4); }
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

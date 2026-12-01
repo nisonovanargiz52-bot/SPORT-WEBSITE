@@ -1,0 +1,131 @@
+
+.welcome-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #123b60, #07111f 65%);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.welcome-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: #00d9ff;
+  filter: blur(150px);
+  opacity: 0.25;
+  animation: glowMove 4s infinite alternate;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1.2s;
+  width: 100%;
+}
+
+.welcome-content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.welcome-ball {
+  font-size: 75px;
+  animation: ballMove 3s infinite ease-in-out;
+}
+
+.welcome-small {
+  color: #00d9ff;
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.welcome-content h1 {
+  font-size: clamp(38px, 8vw, 75px);
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+.welcome-content h1 span {
+  color: #00d9ff;
+  text-shadow: 0 0 25px #00d9ff;
+}
+
+.welcome-description {
+  color: #aabbd0;
+  letter-spacing: 3px;
+}
+
+.welcome-line {
+  width: 120px;
+  height: 3px;
+  background: #00d9ff;
+  margin: 30px auto;
+  box-shadow: 0 0 15px #00d9ff;
+}
+
+.welcome-content h2 {
+  font-size: 30px;
+}
+
+.welcome-text {
+  color: #b8c8dc;
+  margin-bottom: 25px;
+}
+
+.welcome-content button {
+  display: block;
+  width: min(300px, 100%);
+  margin: 12px auto;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #00d9ff;
+  background: transparent;
+  color: #00d9ff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.welcome-content button:hover {
+  background: #00d9ff;
+  color: #07111f;
+  box-shadow: 0 0 25px #00d9ff;
+}
+
+.welcome-content .welcome-enter {
+  background: #00c8e8;
+  color: #07111f;
+}
+
+.welcome-bottom {
+  margin-top: 50px;
+  color: #7289a4;
+  font-size: 12px;
+}
+
+@keyframes ballMove {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-15px) rotate(180deg); }
+}
+
+@keyframes glowMove {
+  from { transform: scale(0.8); }
+  to { transform: scale(1.3); }
+}
+
+@media (max-width: 500px) {
+  .welcome-content h1 {
+    font-size: 38px;
+  }
+}

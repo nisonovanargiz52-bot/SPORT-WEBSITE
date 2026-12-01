@@ -1,0 +1,158 @@
+
+.teams-page {
+  min-height: 100vh;
+  padding: 35px;
+  color: white;
+  background: radial-gradient(circle at top, #173c5b, #07111f 65%);
+  font-family: Arial, sans-serif;
+}
+
+.teams-back {
+  padding: 12px 22px;
+  border: 1px solid #35d6ff;
+  border-radius: 10px;
+  background: transparent;
+  color: #35d6ff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.teams-back:hover {
+  background: #35d6ff;
+  color: #07111f;
+  transform: translateY(-3px);
+}
+
+.teams-header {
+  text-align: center;
+  margin: 45px 0;
+}
+
+.teams-header > p {
+  color: #35d6ff;
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+
+.teams-header h1 {
+  font-size: 42px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px #35d6ff55;
+}
+
+.teams-header span {
+  color: #a9bdcf;
+}
+
+.teams-tools {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.teams-tools input,
+.teams-tools select {
+  width: 260px;
+  padding: 14px 18px;
+  border: 1px solid #29465e;
+  border-radius: 10px;
+  background: #12263a;
+  color: white;
+  outline: none;
+}
+
+.teams-count {
+  text-align: center;
+  color: #35d6ff;
+  margin: 25px;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+.team-card {
+  padding: 25px 18px;
+  text-align: center;
+  border: 1px solid #29465e;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #17334b, #0c1b2b);
+  transition: 0.35s;
+  animation: teamAppear 0.6s ease both;
+}
+
+.team-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  border-color: #35d6ff;
+  box-shadow: 0 12px 35px #00bfff25;
+}
+
+.team-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+  padding: 8px;
+  transition: 0.4s;
+}
+
+.team-card:hover img {
+  transform: rotate(8deg) scale(1.08);
+}
+
+.team-info {
+  margin-top: 18px;
+}
+
+.team-info > span {
+  color: #35d6ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.team-info h2 {
+  font-size: 21px;
+  margin: 12px 0;
+}
+
+.team-info p {
+  color: #a9bdcf;
+  margin: 8px;
+}
+
+.teams-empty {
+  text-align: center;
+  padding: 50px;
+  color: #a9bdcf;
+}
+
+@keyframes teamAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .teams-page {
+    padding: 18px;
+  }
+
+  .teams-header h1 {
+    font-size: 28px;
+  }
+
+  .teams-tools input,
+  .teams-tools select {
+    width: 100%;
+  }
+}
