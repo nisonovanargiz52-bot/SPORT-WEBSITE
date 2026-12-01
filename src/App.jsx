@@ -1,4 +1,6 @@
 
+
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Welcome from "./pages/Welcome";
@@ -10,16 +12,16 @@ import Favorites from "./pages/Favorites";
 import Matches from "./pages/Matches";
 import Players from "./pages/Players";
 import Teams from "./pages/Teams";
+import Videos from "./pages/Videos";
 
 function ProtectedRoute({ children }) {
   const isLoggedIn = localStorage.getItem("sportLoggedIn");
-
   return isLoggedIn ? children : <Navigate to="/login" replace />;
 }
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<Welcome />} />
         <Route path="/login" element={<Login />} />
@@ -31,6 +33,7 @@ function App() {
         <Route path="/matches" element={<ProtectedRoute><Matches /></ProtectedRoute>} />
         <Route path="/players" element={<ProtectedRoute><Players /></ProtectedRoute>} />
         <Route path="/teams" element={<ProtectedRoute><Teams /></ProtectedRoute>} />
+        <Route path="/videos" element={<ProtectedRoute><Videos /></ProtectedRoute>} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

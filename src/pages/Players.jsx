@@ -1,105 +1,147 @@
 
-import { useState } from "react";
+
+
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Players.css";
 
 const players = [
-  { name: "Kylian Mbappe", team: "Real Madrid", position: "Forward", number: 9, country: "France", image: "https://placehold.co/300x300/14243a/ffffff?text=Mbappe" },
-  { name: "Vinicius Junior", team: "Real Madrid", position: "Forward", number: 7, country: "Brazil", image: "https://placehold.co/300x300/14243a/ffffff?text=Vinicius" },
-  { name: "Jude Bellingham", team: "Real Madrid", position: "Midfielder", number: 5, country: "England", image: "https://placehold.co/300x300/14243a/ffffff?text=Bellingham" },
-  { name: "Erling Haaland", team: "Manchester City", position: "Forward", number: 9, country: "Norway", image: "https://placehold.co/300x300/14243a/ffffff?text=Haaland" },
-  { name: "Phil Foden", team: "Manchester City", position: "Midfielder", number: 47, country: "England", image: "https://placehold.co/300x300/14243a/ffffff?text=Foden" },
-  { name: "Mohamed Salah", team: "Liverpool", position: "Forward", number: 11, country: "Egypt", image: "https://placehold.co/300x300/14243a/ffffff?text=Salah" },
-  { name: "Virgil van Dijk", team: "Liverpool", position: "Defender", number: 4, country: "Netherlands", image: "https://placehold.co/300x300/14243a/ffffff?text=Van+Dijk" },
-  { name: "Bukayo Saka", team: "Arsenal", position: "Forward", number: 7, country: "England", image: "https://placehold.co/300x300/14243a/ffffff?text=Saka" },
-  { name: "Declan Rice", team: "Arsenal", position: "Midfielder", number: 41, country: "England", image: "https://placehold.co/300x300/14243a/ffffff?text=Rice" },
-  { name: "Lamine Yamal", team: "Barcelona", position: "Forward", number: 10, country: "Spain", image: "https://placehold.co/300x300/14243a/ffffff?text=Yamal" },
-  { name: "Pedri", team: "Barcelona", position: "Midfielder", number: 8, country: "Spain", image: "https://placehold.co/300x300/14243a/ffffff?text=Pedri" },
-  { name: "Robert Lewandowski", team: "Barcelona", position: "Forward", number: 9, country: "Poland", image: "https://placehold.co/300x300/14243a/ffffff?text=Lewandowski" },
-  { name: "Harry Kane", team: "Bayern Munich", position: "Forward", number: 9, country: "England", image: "https://placehold.co/300x300/14243a/ffffff?text=Kane" },
-  { name: "Jamal Musiala", team: "Bayern Munich", position: "Midfielder", number: 42, country: "Germany", image: "https://placehold.co/300x300/14243a/ffffff?text=Musiala" },
-  { name: "Ousmane Dembele", team: "PSG", position: "Forward", number: 10, country: "France", image: "https://placehold.co/300x300/14243a/ffffff?text=Dembele" },
-  { name: "Achraf Hakimi", team: "PSG", position: "Defender", number: 2, country: "Morocco", image: "https://placehold.co/300x300/14243a/ffffff?text=Hakimi" },
-  { name: "Lautaro Martinez", team: "Inter Milan", position: "Forward", number: 10, country: "Argentina", image: "https://placehold.co/300x300/14243a/ffffff?text=Lautaro" },
-  { name: "Rafael Leao", team: "AC Milan", position: "Forward", number: 10, country: "Portugal", image: "https://placehold.co/300x300/14243a/ffffff?text=Leao" },
-  { name: "Cristiano Ronaldo", team: "Al Nassr", position: "Forward", number: 7, country: "Portugal", image: "https://placehold.co/300x300/14243a/ffffff?text=Ronaldo" },
-  { name: "Lionel Messi", team: "Inter Miami", position: "Forward", number: 10, country: "Argentina", image: "https://placehold.co/300x300/14243a/ffffff?text=Messi" }
+  ["Kylian Mbappe", "Real Madrid", "Forward", 9, "Kylian Mbappé"],
+  ["Vinicius Junior", "Real Madrid", "Forward", 7, "Vinícius Júnior"],
+  ["Jude Bellingham", "Real Madrid", "Midfielder", 5, "Jude Bellingham"],
+  ["Erling Haaland", "Manchester City", "Forward", 9, "Erling Haaland"],
+  ["Phil Foden", "Manchester City", "Midfielder", 47, "Phil Foden"],
+  ["Mohamed Salah", "Liverpool", "Forward", 11, "Mohamed Salah"],
+  ["Virgil van Dijk", "Liverpool", "Defender", 4, "Virgil van Dijk"],
+  ["Bukayo Saka", "Arsenal", "Forward", 7, "Bukayo Saka"],
+  ["Declan Rice", "Arsenal", "Midfielder", 41, "Declan Rice"],
+  ["Lamine Yamal", "Barcelona", "Forward", 10, "Lamine Yamal"],
+  ["Pedri", "Barcelona", "Midfielder", 8, "Pedri"],
+  ["Robert Lewandowski", "Barcelona", "Forward", 9, "Robert Lewandowski"],
+  ["Harry Kane", "Bayern Munich", "Forward", 9, "Harry Kane"],
+  ["Jamal Musiala", "Bayern Munich", "Midfielder", 10, "Jamal Musiala"],
+  ["Ousmane Dembele", "PSG", "Forward", 10, "Ousmane Dembélé"],
+  ["Achraf Hakimi", "PSG", "Defender", 2, "Achraf Hakimi"],
+  ["Lionel Messi", "Inter Miami", "Forward", 10, "Lionel Messi"],
+  ["Cristiano Ronaldo", "Al Nassr", "Forward", 7, "Cristiano Ronaldo"],
+  ["Rafael Leao", "AC Milan", "Forward", 10, "Rafael Leão"],
+  ["Lautaro Martinez", "Inter Milan", "Forward", 10, "Lautaro Martínez"],
 ];
 
 function Players() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
-  const [teamFilter, setTeamFilter] = useState("All");
-  const [favorites, setFavorites] = useState(() =>
-    JSON.parse(localStorage.getItem("playerFavorites") || "[]")
-  );
-
-  const teams = ["All", ...new Set(players.map(player => player.team))];
-
-  const filteredPlayers = players.filter(player => {
-    const text = `${player.name} ${player.team} ${player.country}`.toLowerCase();
-    return text.includes(search.toLowerCase()) &&
-      (teamFilter === "All" || player.team === teamFilter);
+  const [images, setImages] = useState({});
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("playerFavorites") || "[]");
+    } catch {
+      return [];
+    }
   });
 
-  function toggleFavorite(name) {
-    const updated = favorites.includes(name)
-      ? favorites.filter(item => item !== name)
-      : [...favorites, name];
+  useEffect(() => {
+    async function loadImages() {
+      const results = await Promise.all(
+        players.map(async (player, index) => {
+          try {
+            const url =
+              "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=thumbnail&pithumbsize=600&redirects=1&origin=*&titles=" +
+              encodeURIComponent(player[4]);
+
+            const response = await fetch(url);
+            const data = await response.json();
+            const page = Object.values(data.query.pages)[0];
+
+            return [index, page?.thumbnail?.source || null];
+          } catch {
+            return [index, null];
+          }
+        })
+      );
+
+      setImages(Object.fromEntries(results));
+    }
+
+    loadImages();
+  }, []);
+
+  function toggleFavorite(id) {
+    const updated = favorites.includes(id)
+      ? favorites.filter((item) => item !== id)
+      : [...favorites, id];
 
     setFavorites(updated);
     localStorage.setItem("playerFavorites", JSON.stringify(updated));
   }
 
+  const filtered = players
+    .map((player, index) => ({ player, index }))
+    .filter(({ player }) =>
+      `${player[0]} ${player[1]}`
+        .toLowerCase()
+        .includes(search.toLowerCase())
+    );
+
   return (
     <div className="players-page">
-      <button className="players-back" onClick={() => navigate("/dashboard")}>
-        ← Dashboard
-      </button>
-
       <header className="players-header">
-        <p>THE WORLD OF FOOTBALL</p>
-        <h1>PLAYER <span>DATABASE</span></h1>
-        <h3>{players.length} FOOTBALL STARS</h3>
+        <button className="back-btn" onClick={() => navigate("/dashboard")}>
+          ← Dashboard
+        </button>
+        <h1>⚽ FOOTBALL STARS</h1>
+        <p>20 ta mashhur futbolchi</p>
       </header>
 
-      <div className="players-tools">
+      <section className="players-controls">
         <input
+          placeholder="Futbolchi yoki klubni qidirish..."
           value={search}
-          onChange={e => setSearch(e.target.value)}
-          placeholder="🔍 Search player, team or country..."
+          onChange={(e) => setSearch(e.target.value)}
         />
+      </section>
 
-        <select value={teamFilter} onChange={e => setTeamFilter(e.target.value)}>
-          {teams.map(team => <option key={team}>{team}</option>)}
-        </select>
+      <div className="players-count">
+        <span>Futbolchilar: {filtered.length}</span>
+        <span>❤️ Sevimlilar: {favorites.length}</span>
       </div>
 
-      <p className="players-count">
-        Showing {filteredPlayers.length} players · ❤️ {favorites.length} favorites
-      </p>
+      <main className="players-grid">
+        {filtered.map(({ player, index }) => (
+          <article className="player-card" key={index}>
+            <div className="player-image">
+              <img
+                src={
+                  images[index] ||
+                  "https://placehold.co/400x400/111827/ffffff?text=Loading"
+                }
+                alt={player[0]}
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.src =
+                    "https://placehold.co/400x400/111827/ffffff?text=Football";
+                }}
+              />
+              <span className="player-number">#{player[3]}</span>
+            </div>
 
-      <div className="players-grid">
-        {filteredPlayers.map(player => (
-          <article className="player-card" key={player.name}>
-            <img src={player.image} alt={player.name} />
             <div className="player-info">
-              <span className="player-number">#{player.number}</span>
-              <h2>{player.name}</h2>
-              <p>🏆 {player.team}</p>
-              <p>🌍 {player.country}</p>
-              <p>⚽ {player.position}</p>
-              <button onClick={() => toggleFavorite(player.name)}>
-                {favorites.includes(player.name) ? "❤️ Favorite" : "♡ Add Favorite"}
+              <h2>{player[0]}</h2>
+              <p>🏆 {player[1]}</p>
+              <p>⚽ {player[2]}</p>
+
+              <button
+                className="favorite-btn"
+                onClick={() => toggleFavorite(index)}
+              >
+                {favorites.includes(index)
+                  ? "❤️ Sevimlilardan olish"
+                  : "🤍 Sevimlilarga qo‘shish"}
               </button>
             </div>
           </article>
         ))}
-      </div>
-
-      {filteredPlayers.length === 0 && (
-        <p className="players-empty">Futbolchi topilmadi.</p>
-      )}
+      </main>
     </div>
   );
 }
